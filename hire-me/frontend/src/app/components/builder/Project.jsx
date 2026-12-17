@@ -19,11 +19,22 @@ function TechnologyField({ item, dispatch, updateItem, error }) {
   const [notice, setNotice] = useState("");
   const technologies = item.technologies ?? [];
 
-  const save = (next) => dispatch(updateItem({ section: "projects", id: item.id, field: "technologies", value: next }));
+  const save = (next) =>
+    dispatch(
+      updateItem({
+        section: "projects",
+        id: item.id,
+        field: "technologies",
+        value: next,
+      }),
+    );
 
   const add = () => {
     // "Next.js, Node.js" adds both
-    const names = text.split(",").map((name) => name.trim()).filter(Boolean);
+    const names = text
+      .split(",")
+      .map((name) => name.trim())
+      .filter(Boolean);
     if (names.length === 0) return;
     const next = [...technologies];
     for (const name of names) {
@@ -31,7 +42,10 @@ function TechnologyField({ item, dispatch, updateItem, error }) {
         setNotice(`You can add up to ${L.technologies} technologies`);
         break;
       }
-      if (!next.some((existing) => existing.toLowerCase() === name.toLowerCase())) next.push(name.slice(0, L.technology));
+      if (
+        !next.some((existing) => existing.toLowerCase() === name.toLowerCase())
+      )
+        next.push(name.slice(0, L.technology));
     }
     save(next);
     setText("");
@@ -43,7 +57,7 @@ function TechnologyField({ item, dispatch, updateItem, error }) {
       <div className="flex items-end gap-2.5 mb-space-6">
         <Input
           label="Technologies & Tools"
-          placeholder="Next.js, Node.js, MongoDB, Figma"
+          placeholder="e.g. Next.js, Node.js, MongoDB, Figma"
           maxLength={200}
           value={text}
           onChange={(event) => setText(event.target.value)}
@@ -67,7 +81,14 @@ function TechnologyField({ item, dispatch, updateItem, error }) {
       </div>
       <div className="flex flex-wrap items-center gap-space-2">
         {technologies.map((name) => (
-          <Tabs key={name} label={name} variant="remove" onIconClick={() => save(technologies.filter((tech) => tech !== name))} />
+          <Tabs
+            key={name}
+            label={name}
+            variant="remove"
+            onIconClick={() =>
+              save(technologies.filter((tech) => tech !== name))
+            }
+          />
         ))}
       </div>
     </div>
@@ -75,7 +96,14 @@ function TechnologyField({ item, dispatch, updateItem, error }) {
 }
 
 const Project = () => {
-  const { value: items, dispatch, actions, field, errors, sectionError } = useSection("projects");
+  const {
+    value: items,
+    dispatch,
+    actions,
+    field,
+    errors,
+    sectionError,
+  } = useSection("projects");
   const { updateItem } = actions;
 
   return (
@@ -87,40 +115,103 @@ const Project = () => {
       errors={errors}
       sectionError={sectionError}
       renderEntry={(item) => {
-        const set = (key) => (event) => dispatch(updateItem({ section: "projects", id: item.id, field: key, value: event.target.value }));
+        const set = (key) => (event) =>
+          dispatch(
+            updateItem({
+              section: "projects",
+              id: item.id,
+              field: key,
+              value: event.target.value,
+            }),
+          );
         const f = (key) => field(`${item.id}.${key}`);
         return (
           <>
-            <Input label="Project Name" placeholder="TechWorld E-commerce Platform" requiredLabel maxLength={L.projectName} value={item.projectName} onChange={set("projectName")} {...f("projectName")} />
-            <Input label="Project type" placeholder="Personal Project" maxLength={L.projectType} value={item.projectType} onChange={set("projectType")} {...f("projectType")} />
-            <Input label="Role" placeholder="Full-Stack Developer" maxLength={L.role} value={item.role} onChange={set("role")} {...f("role")} />
+            <Input
+              label="Project Name"
+              placeholder="e.g. TechWorld E-commerce Platform"
+              requiredLabel
+              maxLength={L.projectName}
+              value={item.projectName}
+              onChange={set("projectName")}
+              {...f("projectName")}
+            />
+            <Input
+              label="Project type"
+              placeholder="e.g. Personal Project"
+              maxLength={L.projectType}
+              value={item.projectType}
+              onChange={set("projectType")}
+              {...f("projectType")}
+            />
+            <Input
+              label="Role"
+              placeholder="e.g. Full-Stack Developer"
+              maxLength={L.role}
+              value={item.role}
+              onChange={set("role")}
+              {...f("role")}
+            />
 
             <div className="flex flex-col items-end gap-space-2 mb-2">
               <Textarea
                 label="Key Responsibilities"
-                placeholder={"Built the REST API and implemented authentication ..."}
+                placeholder={
+                  "Built the REST API and implemented authentication ..."
+                }
                 maxLength={L.keyResponsibilities}
                 value={item.keyResponsibilities}
                 onChange={set("keyResponsibilities")}
                 {...f("keyResponsibilities")}
               />
-              <AiEnhanceButton section="projects" itemId={item.id} field="keyResponsibilities" />
+              <AiEnhanceButton
+                section="projects"
+                itemId={item.id}
+                field="keyResponsibilities"
+              />
             </div>
-            <Input label="Key Achievements" placeholder="Improved page performance by 35% ..." maxLength={L.keyAchievements} value={item.keyAchievements} onChange={set("keyAchievements")} {...f("keyAchievements")} />
+            <Input
+              label="Key Achievements"
+              placeholder="Improved page performance by 35% ..."
+              maxLength={L.keyAchievements}
+              value={item.keyAchievements}
+              onChange={set("keyAchievements")}
+              {...f("keyAchievements")}
+            />
 
-            <TechnologyField item={item} dispatch={dispatch} updateItem={updateItem} error={errors[`${item.id}.technologies`]} />
+            <TechnologyField
+              item={item}
+              dispatch={dispatch}
+              updateItem={updateItem}
+              error={errors[`${item.id}.technologies`]}
+            />
 
-            <Input label="Project URL" placeholder="yourproject.com" inputMode="url" type="url" maxLength={LIMITS.url} value={item.projectUrl} onChange={set("projectUrl")} {...f("projectUrl")} />
+            <Input
+              label="Project URL"
+              placeholder="e.g. yourproject.com"
+              inputMode="url"
+              type="url"
+              maxLength={LIMITS.url}
+              value={item.projectUrl}
+              onChange={set("projectUrl")}
+              {...f("projectUrl")}
+            />
             <div className="flex flex-col items-end gap-space-2">
               <Textarea
                 label="Project Description"
-                placeholder={"Briefly describe the project and the problem it solves ..."}
+                placeholder={
+                  "Briefly describe the project and the problem it solves ..."
+                }
                 maxLength={L.projectDescription}
                 value={item.projectDescription}
                 onChange={set("projectDescription")}
                 {...f("projectDescription")}
               />
-              <AiEnhanceButton section="projects" itemId={item.id} field="projectDescription" />
+              <AiEnhanceButton
+                section="projects"
+                itemId={item.id}
+                field="projectDescription"
+              />
             </div>
           </>
         );

@@ -47,7 +47,7 @@ const Education = () => {
           <>
             <Input
               label="Institution Name"
-              placeholder="University of Dhaka"
+              placeholder="e.g. University of Dhaka"
               requiredLabel
               maxLength={L.institutionName}
               value={item.institutionName}
@@ -56,7 +56,7 @@ const Education = () => {
             />
             <Input
               label="Degree / Qualification"
-              placeholder="Bachelor of Science in Computer Science"
+              placeholder="e.g. Bachelor of Science in Computer Science"
               maxLength={L.degree}
               value={item.degree}
               onChange={set("degree")}
@@ -64,7 +64,7 @@ const Education = () => {
             />
             <Input
               label="Field of Study"
-              placeholder="Computer Science & Engineering"
+              placeholder="e.g. Computer Science & Engineering"
               maxLength={L.fieldOfStudy}
               value={item.fieldOfStudy}
               onChange={set("fieldOfStudy")}
@@ -101,7 +101,7 @@ const Education = () => {
             </div>
             <Input
               label="GPA / CGPA"
-              placeholder="3.75 / 4.00"
+              placeholder="e.g. 4.00"
               maxLength={L.gpa}
               value={item.gpa}
               onChange={set("gpa")}

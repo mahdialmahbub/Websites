@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -75,7 +76,7 @@ function buildSidebar(data) {
             element: (
               <div className="rrd-side-pad rrd-contact">
                 <div className="rrd-contact-label">{label}</div>
-                <div className="rrd-contact-value">{href ? <a className="rrd-link-plain" href={href}>{value}</a> : value}</div>
+                <div className="rrd-contact-value">{href ? <Link className="rrd-link-plain" href={href}>{value}</Link> : value}</div>
               </div>
             ),
           },

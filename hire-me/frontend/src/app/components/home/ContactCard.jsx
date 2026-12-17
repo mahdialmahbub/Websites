@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Rouge_Script } from "next/font/google";
 import { teamInfo } from "../../../../assets/assets";
 import { icons } from "../../../../assets/iconCollection";
+import Link from "next/link";
 
 // ---------------------------------------------------------------------------
 // Config
@@ -198,15 +199,15 @@ const ContactCard = ({
         ].join(" ")}
       >
         <ContactRow icon="fi-rr-phone-flip" label="Phone">
-          <a href={toTelHref(person.phone)} className="hover:underline">
+          <Link href={toTelHref(person.phone)} className="hover:underline">
             {person.phone}
-          </a>
+          </Link>
         </ContactRow>
 
         <ContactRow icon="fi-rr-envelope" label="Email">
-          <a href={`mailto:${person.email}`} className="hover:underline">
+          <Link href={`mailto:${person.email}`} className="hover:underline">
             {person.email}
-          </a>
+          </Link>
         </ContactRow>
 
         <ContactRow icon="fi-rr-marker" label="Address">
@@ -217,7 +218,7 @@ const ContactCard = ({
           <ul className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-[clamp(0.625rem,calc(0.188vw+0.581rem),0.75rem)]">
             {safeSocials.map(({ name: platform, link }) => (
               <li key={`${platform}-${link}`}>
-                <a
+                <Link
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -225,7 +226,7 @@ const ContactCard = ({
                   className={`${ICON_BOX} size-8.5`}
                 >
                   <Image src={SOCIAL_ICONS[platform]} alt="" />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

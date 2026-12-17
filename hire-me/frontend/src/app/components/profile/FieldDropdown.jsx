@@ -3,6 +3,7 @@
 import React, { useId, useState } from "react";
 import { ProfileIcon } from "./ProfileIcon";
 import { ChipList } from "./ProfileBlocks";
+import Link from "next/link";
 
 /* -------------------------------------------------------------------------- */
 /*  Field config                                                               */
@@ -206,7 +207,7 @@ const ListValue = ({ items }) =>
   );
 
 const LinkValue = ({ label, href }) => (
-  <a
+  <Link
     href={href}
     target="_blank"
     rel="noopener noreferrer"
@@ -216,7 +217,7 @@ const LinkValue = ({ label, href }) => (
     <span className="grid size-5 shrink-0 place-items-center rounded-full bg-violet-500/5 text-violet-500/70 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5">
       <ProfileIcon name="arrowUpRight" size={12} />
     </span>
-  </a>
+  </Link>
 );
 
 const FieldItem = ({ item, data }) => {
@@ -234,12 +235,12 @@ const FieldItem = ({ item, data }) => {
     content = <LinkValue label={value} href={getSafeHref(value)} />;
   } else if (item.type === "email") {
     content = (
-      <a
+      <Link
         href={`mailto:${value}`}
         className="break-all text-small sm:text-body font-medium transition-colors hover:text-violet-500"
       >
         {value}
-      </a>
+      </Link>
     );
   } else {
     content = <ValueText>{value}</ValueText>;

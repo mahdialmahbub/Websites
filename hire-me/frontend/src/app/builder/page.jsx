@@ -58,7 +58,7 @@ const BUILDER_STEPS = [
   },
   {
     id: "workExperience",
-    title: "Work Experience",
+    title: "Experience",
     subtitle: "Show where you’ve worked and what you achieved in each role",
     Component: Experience,
   },

@@ -102,7 +102,7 @@ const TestimonialCard = ({
               height={42}
               unoptimized={isPlaceholder}
               onError={() => setImageBroken(true)}
-              className="size-[42px] rounded-full object-cover"
+              className="size-10.5 rounded-full object-cover"
             />
             <div className="-space-y-0.5">
               <h3 className="font-primary text-[16px] font-medium">{name}</h3>

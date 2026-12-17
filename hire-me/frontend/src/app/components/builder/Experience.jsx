@@ -47,7 +47,7 @@ const Experience = () => {
           <>
             <Input
               label="Company Name"
-              placeholder="Google LLC"
+              placeholder="e.g. Google LLC"
               requiredLabel
               maxLength={L.companyName}
               value={item.companyName}
@@ -56,7 +56,7 @@ const Experience = () => {
             />
             <Input
               label="Job Title"
-              placeholder="Senior UI/UX Designer"
+              placeholder="e.g. Senior UI/UX Designer"
               requiredLabel
               maxLength={L.jobTitle}
               value={item.jobTitle}
@@ -65,7 +65,7 @@ const Experience = () => {
             />
             <Input
               label="Employee Type"
-              placeholder="Full-time"
+              placeholder="e.g. Full-time"
               maxLength={L.employeeType}
               value={item.employeeType}
               onChange={set("employeeType")}
@@ -73,7 +73,7 @@ const Experience = () => {
             />
             <Input
               label="Location"
-              placeholder="Dhaka, Bangladesh"
+              placeholder="e.g. Dhaka, Bangladesh."
               maxLength={L.location}
               value={item.location}
               onChange={set("location")}

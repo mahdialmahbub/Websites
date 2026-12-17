@@ -56,7 +56,7 @@ const PersonalInformation = () => {
         <Input
           label="Full Name"
           labelIcon="fi fi-rr-user"
-          placeholder="John Doe"
+          placeholder="e.g. John Doe"
           autoComplete="name"
           requiredLabel
           maxLength={LIMITS.fullName}
@@ -68,7 +68,7 @@ const PersonalInformation = () => {
         <Input
           label="Email Address"
           labelIcon="fi fi-rr-envelope"
-          placeholder="youremail@gmail.com"
+          placeholder="e.g. youremail@gmail.com"
           type="email"
           autoComplete="email"
           requiredLabel
@@ -81,9 +81,9 @@ const PersonalInformation = () => {
         <Input
           label="Phone Number"
           labelIcon="fi fi-rr-phone-flip"
-          placeholder="+880 1700 000000"
+          placeholder="e.g. +880 12345 67890"
           type="tel"
-          autoComplete="tel"
+          autoComplete="tel" 
           maxLength={LIMITS.phone}
           value={value.phone}
           onChange={set("phone")}
@@ -93,7 +93,7 @@ const PersonalInformation = () => {
         <Input
           label="Location"
           labelIcon="fi fi-rr-marker"
-          placeholder="Dhaka, Bangladesh"
+          placeholder="e.g. Dhaka, Bangladesh."
           autoComplete="address-level2"
           maxLength={LIMITS.location}
           value={value.location}
@@ -104,7 +104,7 @@ const PersonalInformation = () => {
         <Input
           label="Professional Title"
           labelIcon="fi fi-rr-briefcase"
-          placeholder="Senior UI/UX Designer"
+          placeholder="e.g. Senior UI/UX Designer"
           maxLength={LIMITS.professionalTitle}
           value={value.professionalTitle}
           onChange={set("professionalTitle")}
@@ -114,7 +114,7 @@ const PersonalInformation = () => {
         <Input
           label="LinkedIn Profile"
           labelIcon="fi fi-brands-linkedin"
-          placeholder="linkedin.com/in/yourname"
+          placeholder="e.g. linkedin.com/in/yourname"
           inputMode="url"
           type="url"
           maxLength={LIMITS.url}
@@ -126,7 +126,7 @@ const PersonalInformation = () => {
         <Input
           label="Personal Website"
           labelIcon="fi fi-rr-site-alt"
-          placeholder="yourname.com"
+          placeholder="e.g. yourname.com"
           inputMode="url"
           type="url"
           maxLength={LIMITS.url}

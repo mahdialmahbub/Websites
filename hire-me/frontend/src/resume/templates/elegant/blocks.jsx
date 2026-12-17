@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -115,9 +116,9 @@ function buildSidebar(data) {
                       <Icon name={icon} />
                     </span>
                     {href ? (
-                      <a className="rel-link" href={href}>
+                      <Link className="rel-link" href={href}>
                         {value}
-                      </a>
+                      </Link>
                     ) : (
                       <span>{value}</span>
                     )}
@@ -229,7 +230,7 @@ function buildMain(data) {
           <div className="rel-job">
             <div className="rel-job-title">{joinNonEmpty([project.projectName, project.role], ' - ')}</div>
             <div className="rel-job-sub">
-              {project.projectUrl ? <a className="rel-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</a> : null}
+              {project.projectUrl ? <Link className="rel-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</Link> : null}
               {project.projectUrl && has(project.projectType) ? ' | ' : null}
               {has(project.projectType) ? project.projectType : null}
             </div>

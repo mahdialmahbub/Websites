@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -80,9 +81,9 @@ function buildSidebar(data) {
                       <Icon name={icon} />
                     </span>
                     {href ? (
-                      <a className="rcs-link" href={href}>
+                      <Link className="rcs-link" href={href}>
                         {value}
-                      </a>
+                      </Link>
                     ) : (
                       <span>{value}</span>
                     )}
@@ -201,9 +202,9 @@ function buildMain(data) {
             <div className="rcs-job-title">{joinNonEmpty([project.projectName, project.role], ' - ')}</div>
             {project.projectUrl ? (
               <div className="rcs-job-co">
-                <a className="rcs-link" href={safeHref(project.projectUrl) ?? undefined}>
+                <Link className="rcs-link" href={safeHref(project.projectUrl) ?? undefined}>
                   {prettyUrl(project.projectUrl)}
-                </a>
+                </Link>
               </div>
             ) : null}
             {has(project.projectType) ? <div className="rcs-muted">{project.projectType}</div> : null}

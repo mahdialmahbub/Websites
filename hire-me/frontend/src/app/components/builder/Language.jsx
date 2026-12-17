@@ -80,7 +80,7 @@ const Language = () => {
           type="button"
           variant="secondary"
           aria-label="Add the entered language to your languages list"
-          icon="fi fi-rr-plus-small"
+          icon="fi fi-rr-add"
           disabled={atMax}
           onClick={add}
           className="text-green-500 bg-green-500/5 hover:bg-green-500/10 text-[24px]"
@@ -184,7 +184,7 @@ const Language = () => {
         <p className="leading-[clamp(1.25rem,calc(0.188vw+1.206rem),1.375rem)]">
           {message
             ? message.text
-            : "Tip: Highlight your experience, strongest skills, and what you can bring to the role. Keep it clear, specific, and relevant to the job."}
+            : "Tip: Add the languages you know and specify your proficiency level for each. Be honest and highlight languages relevant to the job."}
         </p>
       </div>
     </div>

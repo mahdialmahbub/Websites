@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -155,7 +156,7 @@ function buildMain(data) {
           `project-${index}`,
           {
             title: joinNonEmpty([project.projectName, project.role], ' - '),
-            company: project.projectUrl ? <a className="rtl-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</a> : '',
+            company: project.projectUrl ? <Link className="rtl-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</Link> : '',
             sub: project.projectType,
           },
           project.projectDescription,

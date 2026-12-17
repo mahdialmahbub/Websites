@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -72,7 +73,7 @@ function buildSidebar(data) {
               {contact.map(({ label, value, href }) => (
                 <li key={label}>
                   <span className="rbp-side-label">{label}</span>
-                  {href ? <a className="rbp-side-link" href={href}>{value}</a> : value}
+                  {href ? <Link className="rbp-side-link" href={href}>{value}</Link> : value}
                 </li>
               ))}
             </ul>
@@ -179,7 +180,7 @@ function buildMain(data) {
           <EntryHead
             title={joinNonEmpty([project.projectName, project.role], ' - ')}
             date={project.projectType}
-            sub={project.projectUrl ? <a className="rbp-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</a> : null}
+            sub={project.projectUrl ? <Link className="rbp-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</Link> : null}
           />,
           project.projectDescription,
           project.keyResponsibilities,

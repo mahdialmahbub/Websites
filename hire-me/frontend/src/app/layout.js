@@ -19,9 +19,11 @@ import JsonLd from "./components/JsonLd";
 import NoScriptNotice from "./components/NoScriptNotice";
 import "@flaticon/flaticon-uicons/css/regular/rounded.css";
 import "@flaticon/flaticon-uicons/css/solid/rounded.css";
+import "@flaticon/flaticon-uicons/css/bold/rounded.css";
 import "@flaticon/flaticon-uicons/css/brands/all.css";
 import ScrollToTopButton from "./components/ScrollToTopButton";
 import Script from "next/script";
+import Link from "next/link";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -118,12 +120,12 @@ export default function RootLayout({ children }) {
       className={`${poppins.variable} ${roboto.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col">
-        <a
+        <Link
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-900 focus:rounded focus:bg-black focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to main content
-        </a>
+        </Link>
         <NoScriptNotice />
         {/* Organization + WebSite structured data */}
         <JsonLd data={siteSchema()} />

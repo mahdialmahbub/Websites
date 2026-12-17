@@ -13,9 +13,9 @@ const SIZE_STYLES = {
 const BOX_STYLES = {
   default:
     'border-neutral-300 peer-hover:border-neutral-400 ' +
-    'peer-checked:border-indigo-600 peer-checked:bg-indigo-600 ' +
-    'peer-indeterminate:border-indigo-600 peer-indeterminate:bg-indigo-600 ' +
-    'peer-focus-visible:ring-indigo-500/30 ' +
+    'peer-checked:border-violet-500 peer-checked:bg-violet-500 ' +
+    'peer-indeterminate:border-violet-500 peer-indeterminate:bg-violet-500 ' +
+    'peer-focus-visible:ring-violet-500/30 ' +
     'peer-disabled:border-neutral-200 peer-disabled:bg-neutral-100',
   error:
     'border-rose-500 peer-hover:border-rose-600 ' +

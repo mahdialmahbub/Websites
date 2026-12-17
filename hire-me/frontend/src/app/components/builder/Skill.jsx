@@ -133,7 +133,7 @@ const Skill = () => {
           type="button"
           variant="secondary"
           aria-label="Add the entered skill to your skills list"
-          icon="fi fi-rr-plus-small"
+          icon="fi fi-rr-add"
           disabled={atMax}
           onClick={add}
           className="text-green-500 bg-green-500/5 hover:bg-green-500/10 text-[24px]"
@@ -212,7 +212,7 @@ const Skill = () => {
         <p className="leading-[clamp(1.25rem,calc(0.188vw+1.206rem),1.375rem)]">
           {message
             ? message.text
-            : "Tip: Highlight your experience, strongest skills, and what you can bring to the role. Keep it clear, specific, and relevant to the job."}
+            : "Tip: Highlight your strongest technical and soft skills. Focus on job-relevant skills, tools, and technologies that match the role you're applying for."}
         </p>
       </div>
     </div>

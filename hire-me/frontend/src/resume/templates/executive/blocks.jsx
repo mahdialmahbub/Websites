@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -121,9 +122,9 @@ function buildSidebar(data) {
                 <span className="rex-contact-text">
                   <span className="rex-label">{label}</span>
                   {href ? (
-                    <a className="rex-side-link" href={href}>
+                    <Link className="rex-side-link" href={href}>
                       {value}
-                    </a>
+                    </Link>
                   ) : (
                     value
                   )}
@@ -212,9 +213,9 @@ function buildMain(data) {
             <div className="rex-job-title">{joinNonEmpty([project.projectName, project.role], ' - ')}</div>
             {project.projectUrl ? (
               <div className="rex-job-sub">
-                <a className="rex-link" href={safeHref(project.projectUrl) ?? undefined}>
+                <Link className="rex-link" href={safeHref(project.projectUrl) ?? undefined}>
                   {prettyUrl(project.projectUrl)}
-                </a>
+                </Link>
               </div>
             ) : has(project.projectType) ? (
               <div className="rex-job-sub">{project.projectType}</div>

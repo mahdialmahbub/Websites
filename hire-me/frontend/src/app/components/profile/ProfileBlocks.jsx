@@ -1,5 +1,6 @@
 import React from "react";
 import { ProfileIcon } from "./ProfileIcon";
+import Link from "next/link";
 
 /* -------------------------------------------------------------------------- */
 /*  SectionCard — profile page er prottek section er container                 */
@@ -74,7 +75,7 @@ export const InfoItem = ({ label, value, icon, href, external = false }) => {
     content = <span className="text-body text-neutral-300">—</span>;
   } else if (href) {
     content = (
-      <a
+      <Link
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         className="group/link inline-flex items-center gap-1.5 break-all text-small sm:text-body font-medium transition-colors hover:text-violet-500"
@@ -85,7 +86,7 @@ export const InfoItem = ({ label, value, icon, href, external = false }) => {
             <ProfileIcon name="arrowUpRight" size={12} />
           </span>
         )}
-      </a>
+      </Link>
     );
   } else {
     content = (

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -114,7 +115,7 @@ export function buildBlocks(data) {
           <EntryHead
             left={joinNonEmpty([project.projectName, project.role], ' - ')}
             right={project.projectType}
-            role={project.projectUrl ? <a className="rmn-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</a> : ''}
+            role={project.projectUrl ? <Link className="rmn-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</Link> : ''}
           />,
           project.projectDescription,
           project.keyResponsibilities,

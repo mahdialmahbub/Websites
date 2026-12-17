@@ -79,7 +79,7 @@ export default function AtsPanel({ activeSection }) {
       <div aria-live="polite">
         <div className="mb-[clamp(1rem,calc(0.751vw+0.824rem),1.5rem)] flex items-center justify-between gap-2">
           <h3 className="text-[clamp(0.875rem,calc(0.188vw+0.831rem),1rem)] font-medium text-neutral-500/80">
-            Suggestions: {section.title}
+            Suggestions
           </h3>
 
           {section.complete && (

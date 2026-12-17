@@ -114,7 +114,7 @@ const FinalPreviewModal = ({
                 event.preventDefault();
                 onLogin(); // remembers that the review is still to come, then goes to the login page
               }}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-violet-500/5 px-4 font-medium text-violet-500 hover:bg-violet-500/10"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-violet-500/5 px-4 font-medium text-primary-bg-indigo-500 hover:bg-indigo-500/10"
             >
               <i className={icons.user} aria-hidden="true"></i> Login
             </Link>
@@ -180,7 +180,7 @@ const FinalPreviewModal = ({
             <ul className="flex flex-wrap items-center gap-[clamp(0.5rem,calc(1vw+0.3rem),1rem)] mb-[clamp(1rem,calc(1.5vw+0.8rem),1.75rem)]">
               {SHARE_TARGETS.map((target) => (
                 <li key={target.id}>
-                  <a
+                  <Link
                     href={target.href(shareUrl, shareText)}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -201,7 +201,7 @@ const FinalPreviewModal = ({
                       ></i>
                     )}
                     {target.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               {nativeShare && (

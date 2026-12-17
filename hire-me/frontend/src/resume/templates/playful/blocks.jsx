@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -174,7 +175,7 @@ function buildMain(data) {
           <EntryHead
             title={joinNonEmpty([project.projectName, project.role], '  |  ')}
             date={project.projectType}
-            sub={project.projectUrl ? <a className="rpl-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</a> : null}
+            sub={project.projectUrl ? <Link className="rpl-link" href={safeHref(project.projectUrl) ?? undefined}>{prettyUrl(project.projectUrl)}</Link> : null}
           />,
           project.projectDescription,
           project.keyResponsibilities,

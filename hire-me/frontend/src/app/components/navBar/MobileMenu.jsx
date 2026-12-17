@@ -153,7 +153,7 @@ const MobileMenu = () => {
       >
         <i
           aria-hidden="true"
-          className={open ? "fi fi-rr-cross-small" : "fi fi-rr-bars-staggered"}
+          className={open ? "fi fi-rr-cross-small" : "fi fi-br-bars-sort rotate-180"}
         ></i>
       </button>
 

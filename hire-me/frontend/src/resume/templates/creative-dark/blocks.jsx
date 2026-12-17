@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { glue, section } from '../../engine/blockKit';
 import { dateRange, joinNonEmpty, prettyUrl, safeHref } from '../../lib/format';
 import { textToBullets } from '../../lib/textToBullets';
@@ -97,9 +98,9 @@ function buildMain(data) {
             id: `project-${index}-link`,
             element: (
               <p className="rcd-tech">
-                <a className="rcd-link-text" href={safeHref(project.projectUrl) ?? undefined}>
+                <Link className="rcd-link-text" href={safeHref(project.projectUrl) ?? undefined}>
                   {prettyUrl(project.projectUrl)}
-                </a>
+                </Link>
               </p>
             ),
           });
