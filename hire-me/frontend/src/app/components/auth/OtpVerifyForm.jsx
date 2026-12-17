@@ -89,7 +89,7 @@ const OtpVerifyForm = ({
     try {
       await resendOtp({ email, purpose }).unwrap();
       setNotice({
-        type: "success",
+        type: "",
         text: "A new code has been sent to your email.",
       });
       setCooldown(RESEND_COOLDOWN_SECONDS);
