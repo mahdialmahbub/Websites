@@ -1,11 +1,12 @@
 import { absoluteUrl } from "@/lib/site";
 
-// Production hole tobei crawl allowed. Staging / preview e puro site bondho.
-// NEXT_PUBLIC_* build er shomoy bhitore boshe jay, tai `npm run build` er AGE set korte hobe.
+// Crawling is allowed only in production. The entire site is blocked on staging and preview environments.
+// NEXT_PUBLIC_* variables are embedded at build time, so they must be set BEFORE running `npm run build`.
 const IS_PROD = process.env.NEXT_PUBLIC_ENV === "production";
 
-// Private pages are kept out of search. Shared resume pages (/r/...) are NOT blocked here on purpose:
-// they carry a "noindex" tag, and a crawler can only obey it when it is allowed to open the page.
+// Private pages are excluded from search engine crawling.
+// Shared resume pages (/r/...) are intentionally NOT blocked here:
+// they include a "noindex" tag, which search engine crawlers can only follow if they are allowed to access the page.
 const PRIVATE_PATHS = [
   "/api/",
   "/builder",
@@ -21,7 +22,8 @@ const PRIVATE_PATHS = [
 ];
 
 export default function robots() {
-  // Staging / preview: puro site bondho. (return ta function er VITORE thakte hobe)
+  // Block the entire site from crawling in staging and preview environments.
+  // This return statement must remain inside the function.
   if (!IS_PROD) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }

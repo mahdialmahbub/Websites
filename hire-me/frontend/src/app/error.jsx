@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Button } from "./components/Button";
+import Link from "next/link";
 
 // Fluid values: choto value = 375px screen, boro value = 1440px screen (1rem = 16px)
 // clamp(min, calc(intercept + slope * vw), max): min shobshomoy choto, max shobshomoy boro.
@@ -42,13 +43,16 @@ const ErrorPage = ({ error, reset }) => {
         <Button
           variant="secondary"
           className="flex-1"
-          onClick={() => router.push("/")}
+          onClick={() => reset()}
+          
         >
-          Go Home
-        </Button>
-        <Button className="flex-1" onClick={() => reset()}>
           Try Again
         </Button>
+        <Link href="/create-resume">
+          <Button className="flex-1">
+            Create Resume
+          </Button>
+        </Link>
       </div>
     </main>
   );

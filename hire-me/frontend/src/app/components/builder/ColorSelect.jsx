@@ -20,7 +20,7 @@ const styles = {
   badge:
     "shrink-0 rounded-full bg-blue-500/5 font-primary text-[8px] font-medium text-blue-500/70 md:text-[10px] px-[clamp(0.375rem,calc(0.485vw+0.261rem),0.625rem)] py-[clamp(0.25rem,calc(0.242vw+0.193rem),0.375rem)] font-medium",
   subtitle:
-    "text-[clamp(0.75rem,calc(0.242vw+0.693rem),0.875rem)] text-neutral-500/50 truncate",
+    "text-[clamp(0.75rem,calc(0.242vw+0.693rem),0.875rem)] text-black/80 truncate",
   check:
     "flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-500/60 text-2.5 text-neutral-50",
 };

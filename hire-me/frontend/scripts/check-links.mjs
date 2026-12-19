@@ -1,19 +1,20 @@
-// scripts/check-links.mjs - site crawl kore broken internal link, broken image/icon/og:image khuje ber kore.
+// Crawl the site and detect broken internal links, images, icons, and Open Graph images.
 //
-// Run (age `npm run build && npm start` diye site chalu koro):
+// Usage:
+//   npm run build && npm start
 //   SITE_URL=http://localhost:3000 node scripts/check-links.mjs
 //
-// Broken (4xx/5xx) kichu paile exit code 1 (CI fail). Redirect hoy emon link WARN hishebe dekhay.
+// Broken URLs (4xx/5xx) cause the script to exit with code 1.
+// Redirects are reported as warnings.
+
 import { parse } from "node-html-parser";
 
 const BASE = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 const ORIGIN = new URL(BASE).origin;
 const CONCURRENCY = Number(process.env.CHECK_CONCURRENCY) || 5;
-const MAX_PAGES = Number(process.env.MAX_PAGES) || 2000; // infinite crawl thekano
+const MAX_PAGES = Number(process.env.MAX_PAGES) || 2000;
 const TIMEOUT_MS = 15_000;
 
-// Login/private page: status check hoy, kintu vitor theke aro link khuja hoy na,
-// ar login e redirect hole warning dewa hoy na (robots.js er private list er moto)
 const PRIVATE_PATHS = [
   "/builder",
   "/my-resume",
@@ -25,6 +26,7 @@ const PRIVATE_PATHS = [
   "/password-reset-otp",
   "/reset-password",
 ];
+
 const isPrivate = (pathname) =>
   PRIVATE_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 
@@ -40,8 +42,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const decode = (text) =>
   text.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
 
-// Page key: hash bad, trailing slash bad, shudhu ?page=N (N > 1) rakhi.
-// Tai /builder?template=a, /builder?template=b ... shob ek page hishebe ek bar-i check hoy.
+// Normalize page URLs by removing hashes and trailing slashes.
+// Only pagination parameters (page > 1) are preserved for public pages.
 function pageKey(url) {
   let pathname = url.pathname.replace(/\/+$/, "") || "/";
   const page = Number.parseInt(url.searchParams.get("page") ?? "", 10);
@@ -49,7 +51,7 @@ function pageKey(url) {
   return pathname;
 }
 
-// Asset key: image, icon, og:image. Query rakhi (/_next/image?url=...&w=...)
+// Preserve query parameters for assets such as Next.js optimized images.
 const assetKey = (url) => `${url.pathname}${url.search}`;
 
 const pagesSeen = new Set();
@@ -59,7 +61,7 @@ const broken = [];
 const warnings = [];
 let active = 0;
 
-// href/src ke URL banay. Shudhu nijer site er URL return kore.
+// Resolve URLs and return only internal links.
 function resolveInternal(value, pageKeyValue) {
   if (!value) return null;
   const raw = decode(value.trim());
@@ -102,13 +104,14 @@ async function checkPage({ key, from }) {
   try {
     const res = await get(`${BASE}${key}`);
 
-    // Redirect: link e final URL deowa bhalo (extra hop ar SEO te link equity kome)
     if (res.status >= 300 && res.status < 400) {
       await res.body?.cancel();
       const location = res.headers.get("location");
+
       if (!isPrivate(pathname)) {
         warnings.push(`${key} redirects (${res.status}) -> ${location}   [linked from ${from}]`);
       }
+
       const target = location && resolveInternal(location, key);
       if (target) addPage(target, key);
       return;
@@ -126,19 +129,20 @@ async function checkPage({ key, from }) {
     }
 
     const root = parse(await res.text());
-    if (isPrivate(pathname)) return; // private page er vitor theke link khuji na
+    if (isPrivate(pathname)) return;
 
     for (const a of root.querySelectorAll("a[href]")) {
       const url = resolveInternal(a.getAttribute("href"), key);
       if (url) addPage(url, key);
     }
 
-    // Image (next/image er /_next/image o), favicon, manifest, og:image
+    // Collect images, icons, manifests, and social sharing images.
     const assetValues = [
       ...root.querySelectorAll("img[src]").map((node) => node.getAttribute("src")),
       ...root.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').map((node) => node.getAttribute("href")),
       ...root.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').map((node) => node.getAttribute("content")),
     ];
+
     for (const value of assetValues) {
       const url = resolveInternal(value, key);
       if (url) addAsset(url, key);
@@ -148,16 +152,19 @@ async function checkPage({ key, from }) {
   }
 }
 
-// Queue ta crawl er shathe shathe baray, tai worker gulo queue khali + keu kaj kortese na hole shesh hoy
+// Process queued pages and assets until all crawling tasks are complete.
 async function worker() {
   for (;;) {
     const job = queue.shift();
+
     if (!job) {
       if (active === 0) return;
       await sleep(20);
       continue;
     }
+
     active++;
+
     try {
       await (job.type === "page" ? checkPage(job) : checkAsset(job));
     } finally {
@@ -166,18 +173,20 @@ async function worker() {
   }
 }
 
-// Sitemap er URL gulo-o seed hishebe nei, jate kono page home theke link na thakleo check hoy
+// Add sitemap URLs to the crawl queue.
 async function seedFromSitemap() {
   try {
     const res = await get(`${BASE}/sitemap.xml`);
     if (res.status !== 200) return;
+
     const xml = await res.text();
+
     for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       const { pathname, search } = new URL(decode(loc.trim()));
       addPage(new URL(`${pathname}${search}`, BASE), "sitemap.xml");
     }
   } catch {
-    // sitemap na pele shudhu "/" theke crawl hobe
+    // Continue crawling from the homepage if the sitemap is unavailable.
   }
 }
 
@@ -186,8 +195,8 @@ async function main() {
     const res = await get(BASE);
     await res.body?.cancel();
   } catch (error) {
-    console.error(`Site e connect hoy ni (${BASE}): ${error.message}`);
-    console.error("Age `npm run build && npm start` diye site chalu koro, ba SITE_URL set koro.");
+    console.error(`Unable to connect to the site (${BASE}): ${error.message}`);
+    console.error("Start the site using `npm run build && npm start`, or set SITE_URL.");
     process.exit(1);
   }
 
@@ -198,16 +207,20 @@ async function main() {
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
   if (pagesSeen.size >= MAX_PAGES) {
-    warnings.push(`MAX_PAGES (${MAX_PAGES}) e pouchhe gese, kichu page check hoy ni. Beshi lagle MAX_PAGES barao.`);
+    warnings.push(`MAX_PAGES (${MAX_PAGES}) reached. Some pages may not have been checked.`);
   }
-  if (warnings.length) console.warn(`\nWARN (${warnings.length}):\n${warnings.join("\n")}`);
+
+  if (warnings.length) {
+    console.warn(`\nWARN (${warnings.length}):\n${warnings.join("\n")}`);
+  }
 
   if (broken.length) {
-    console.error(`\nFAIL: ${broken.length} broken URL`);
+    console.error(`\nFAIL: ${broken.length} broken URL(s)`);
     console.table(broken);
-    process.exit(1); // CI fail
+    process.exit(1);
   }
-  console.log(`\n✓ ${pagesSeen.size} page + ${assetsSeen.size} asset - kono broken link nei`);
+
+  console.log(`\n✓ ${pagesSeen.size} pages + ${assetsSeen.size} assets checked. No broken links found.`);
 }
 
 main();

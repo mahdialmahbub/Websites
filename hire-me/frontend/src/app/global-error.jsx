@@ -45,7 +45,7 @@ const GlobalError = ({ error, reset }) => {
               className="flex-1 inline-flex items-center justify-center"
             >
               <Button variant="secondary" className="w-full">
-                Go Home
+                Home
               </Button>
             </Link>
             <Button className="flex-1" onClick={() => reset()}>

@@ -2,8 +2,8 @@
   "ci": {
     "collect": {
       "url": [
-        "http://localhost:3000/",
-        "http://localhost:3000/templates"
+        "https://hire-me-theta-beryl.vercel.app/",
+        "https://hire-me-theta-beryl.vercel.app/templates"
       ],
       "numberOfRuns": 3,
       "settings": {

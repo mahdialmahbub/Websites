@@ -1,11 +1,12 @@
-// tests/seo.spec.js - Playwright diye SEO regression test.
+// Playwright SEO regression tests.
 //
 // Run:
-//   npx playwright test                                   (local: build kore start kore)
-//   PREVIEW_URL=https://your-domain.com npx playwright test   (live / preview site)
+//   npx playwright test
+//   PREVIEW_URL=https://hire-me-theta-beryl.vercel.app npx playwright test
 //
-// Category ar template er URL hardcode kora nei: sitemap theke prothom ta niye test kori,
-// tai template er slug bodlale test bhenge na.
+// Category and template URLs are selected dynamically from the sitemap
+// to avoid breaking tests when their slugs change.
+
 import { test, expect } from "@playwright/test";
 
 const BASE = (process.env.PREVIEW_URL ?? "http://localhost:3000").replace(
@@ -13,13 +14,12 @@ const BASE = (process.env.PREVIEW_URL ?? "http://localhost:3000").replace(
   "",
 );
 const IS_LOCAL = /localhost|127\.0\.0\.1/.test(BASE);
-const MIN_SITEMAP_URLS = Number(process.env.MIN_SITEMAP_URLS) || 5; // tomar site e URL kom hole kombao
+const MIN_SITEMAP_URLS = Number(process.env.MIN_SITEMAP_URLS) || 5;
 const TITLE_MIN = 10;
 const TITLE_MAX = 75;
 const DESCRIPTION_MIN = 50;
 const DESCRIPTION_MAX = 160;
 
-// robots.js ar check-links.mjs er list er shathe mil
 const PRIVATE_PATHS = [
   "/builder",
   "/my-resume",
@@ -33,8 +33,7 @@ const PRIVATE_PATHS = [
   "/reset-password",
 ];
 
-// ───────── helper ─────────
-// locator.getAttribute() element na thakle 30 second opekkha kore, tai evaluateAll use kori
+// Helper functions
 const attrs = (page, selector, attribute) =>
   page
     .locator(selector)
@@ -52,7 +51,7 @@ async function sitemapPaths(request) {
   );
 }
 
-// ───────── 1) page gulor SEO basics ─────────
+// 1. Page-level SEO checks
 const pages = [
   { name: "home", path: "/" },
   { name: "templates listing", path: "/templates" },
@@ -70,12 +69,10 @@ for (const t of pages) {
     const res = await page.goto(BASE + path);
     expect(res?.status()).toBe(200);
 
-    // title: ache, ar khub choto/boro na
     const title = await page.title();
     expect(title.length).toBeGreaterThan(TITLE_MIN);
     expect(title.length).toBeLessThan(TITLE_MAX);
 
-    // description
     const [description = ""] = await attrs(
       page,
       'meta[name="description"]',
@@ -84,35 +81,35 @@ for (const t of pages) {
     expect(description.length).toBeGreaterThan(DESCRIPTION_MIN);
     expect(description.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
 
-    // canonical: self-referencing (query bade). Live site e domain-o mile thakte hobe.
+    // Canonical URL must reference the current page.
     const [canonical] = await attrs(page, 'link[rel="canonical"]', "href");
     expect(canonical, "canonical missing").toBeTruthy();
     const canonicalUrl = new URL(canonical);
     expect(canonicalUrl.pathname.replace(/\/+$/, "") || "/").toBe(path);
     if (!IS_LOCAL) expect(canonicalUrl.origin).toBe(new URL(BASE).origin);
 
-    // thik ekta H1
     await expect(page.locator("h1")).toHaveCount(1);
 
-    // oniccha-krito noindex nei
+    // Public pages must not contain noindex directives.
     const robots = [
       ...(await attrs(page, 'meta[name="robots"]', "content")),
       ...(await attrs(page, 'meta[name="googlebot"]', "content")),
     ].join(" ");
     expect(robots).not.toContain("noindex");
 
-    // og:image ache, ar absolute URL
+    // Open Graph image must use an absolute URL.
     const [ogImage] = await attrs(page, 'meta[property="og:image"]', "content");
     expect(ogImage, "og:image missing").toMatch(/^https?:\/\//);
 
-    // shob image e alt
+    // All images must have alt attributes.
     await expect(page.locator("img:not([alt])")).toHaveCount(0);
 
-    // JSON-LD boidho
+    // JSON-LD structured data must contain valid Schema.org JSON.
     const blocks = await page
       .locator('script[type="application/ld+json"]')
       .evaluateAll((nodes) => nodes.map((node) => node.textContent ?? ""));
     expect(blocks.length).toBeGreaterThan(0);
+
     for (const block of blocks) {
       expect(() => JSON.parse(block)).not.toThrow();
       const data = JSON.parse(block);
@@ -121,7 +118,7 @@ for (const t of pages) {
   });
 }
 
-// ───────── 2) 404 shothik status dey (soft 404 noy) ─────────
+// 2. 404 status checks
 const notFoundPaths = [
   ["unknown page", "/__definitely-not-a-page__"],
   ["unknown template", "/templates/definitely-not-a-template"],
@@ -137,17 +134,16 @@ for (const [name, path] of notFoundPaths) {
   });
 }
 
-// ───────── 3) sitemap boidho o jothesto boro ─────────
+// 3. Sitemap validation
 test("sitemap valid ar jothesto boro", async ({ request }) => {
   const paths = await sitemapPaths(request);
 
-  // hotat khali (shudhu static page) sitemap dhora porbe
   expect(paths.length).toBeGreaterThanOrEqual(MIN_SITEMAP_URLS);
 
-  // ek URL duibar nei
+  // Sitemap URLs must be unique.
   expect(new Set(paths).size).toBe(paths.length);
 
-  // private page sitemap e nei
+  // Private pages must not appear in the sitemap.
   const leaked = paths.filter((p) =>
     PRIVATE_PATHS.some(
       (privatePath) => p === privatePath || p.startsWith(`${privatePath}/`),
@@ -156,7 +152,7 @@ test("sitemap valid ar jothesto boro", async ({ request }) => {
   expect(leaked, `private page in sitemap: ${leaked.join(", ")}`).toEqual([]);
 });
 
-// ───────── 4) robots.txt ─────────
+// 4. robots.txt validation
 test("robots.txt thik ache", async ({ request }) => {
   const res = await request.get(`${BASE}/robots.txt`);
   expect(res.status()).toBe(200);
@@ -164,10 +160,11 @@ test("robots.txt thik ache", async ({ request }) => {
 
   expect(text).toMatch(/^sitemap:\s*https?:\/\/\S+\/sitemap\.xml/im);
 
-  // Shudhu "User-agent: *" group dekhi (SemrushBot er Disallow: / thik ache)
+  // Validate the default user-agent group.
   const group =
     text.split(/\n\s*\n/).find((block) => /user-agent:\s*\*/i.test(block)) ??
     "";
+
   expect(group).not.toMatch(/^\s*disallow:\s*\/\s*$/im);
   expect(group).toMatch(/disallow:\s*\/api\//i);
   expect(group).toMatch(/disallow:\s*\/builder/i);

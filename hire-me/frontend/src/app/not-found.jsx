@@ -31,9 +31,9 @@ const NotFound = () => {
 
       {/* Buttons: row parent er full width nibe, button duita equal vag korbe */}
       <div className="flex w-full *:flex-1 items-center gap-[clamp(1rem,calc(1.127vw+0.736rem),1.75rem)]">
-        <Link href="/">
+        <Link href="/templates">
           <Button variant="secondary" className="w-full">
-            Go Home
+            Templates
           </Button>
         </Link>
         <Link href="/create-resume">
